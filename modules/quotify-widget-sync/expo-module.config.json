@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["QuotifyWidgetSyncModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.quotifywidgetsync.QuotifyWidgetSyncModule"]
+  }
+}
