@@ -1,358 +1,131 @@
-<div align="center">
+# Quotify
 
-# 🌟 Quotify
+A quote of the day, plus 50,000 quotes to search, save and share as pictures. Works offline, with no account and no server.
 
-### *Daily inspiration at your fingertips*
+Built with Expo (SDK 58), React Native 0.88 and Expo Router. Runs on iOS and Android.
 
-A beautiful React Native app with 2,127+ inspiring quotes, smart category filtering, home screen widgets, and elegant design. Works completely offline with instant quote loading.
+- Website: https://quotify.dhruvchheda.com
+- App Store: https://apps.apple.com/us/app/quotify-daily-inspiration/id6752856211
+- Google Play: https://play.google.com/store/apps/details?id=com.dhruvchheda.quotify
 
-[![React Native](https://img.shields.io/badge/React%20Native-0.80.0-blue.svg)](https://reactnative.dev/)
-[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey.svg)](https://github.com/facebook/react-native)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+<p>
+  <img src="store-listing/play/phone-1.jpg" width="170" alt="Today" />
+  <img src="store-listing/play/phone-2.jpg" width="170" alt="Search" />
+  <img src="store-listing/play/phone-3.jpg" width="170" alt="Card styles" />
+  <img src="store-listing/play/phone-6.jpg" width="170" alt="Home-screen widget" />
+</p>
 
-[Features](#-features) • [Screenshots](#-screenshots) • [Installation](#-installation) • [Usage](#-usage) • [Widgets](#-widgets)
+## Features
 
-</div>
+- **Today:** a quote of the day, the same one the widget and the reminder use. "New quote" gives another, optionally limited to chosen topics.
+- **Search and browse:** full-text search over words, authors and topics (SQLite FTS5), 67 topics, 3,090 authors.
+- **Saved and collections:** favourites, named collections, and export.
+- **Share as a picture:** six card styles (Dusk, Sunrise, Forest, Ocean, Paper, Ink), or copy or share the text.
+- **Daily reminder:** an optional local notification at a time you choose. Tapping it opens the quote.
+- **Widgets:** Android and iOS home-screen widgets showing the quote of the day. See [WIDGETS.md](WIDGETS.md).
+- **Themes:** light, dark or system, and an onboarding flow.
 
----
+The app makes no network requests for content. All quotes are bundled.
 
-## ✨ Features
+## Stack
 
-### 🎯 **Core Features**
-- **Random Quote Generation** - Instant access to 2,127+ inspiring quotes
-- **Smart Category Filtering** - Find quotes by topic - Motivation, Success, Wisdom, and 20+ more categories
-- **Fully Offline** - No internet connection required, works anywhere
-- **Favorites System** - Save and manage your favorite quotes
-- **Beautiful UI** - Stunning gradient backgrounds and modern design
-- **Cross-Platform** - Available for both iOS and Android
+| Area | Choice |
+| --- | --- |
+| Framework | Expo SDK 58, React 19, React Native 0.88 |
+| Navigation | Expo Router with native tabs and a native stack |
+| Data | `expo-sqlite`, bundled `assets/quotes.db` (FTS5) |
+| Settings and favourites | `react-native-mmkv` |
+| Lists | `@shopify/flash-list` |
+| Notifications | `expo-notifications` (local, scheduled 30 days ahead) |
+| Share image | `react-native-view-shot` and `expo-sharing` |
+| Icons | `lucide-react-native` |
+| Widgets | Local Expo module `modules/quotify-widget-sync`, Android provider, iOS WidgetKit target |
 
-### 📱 **Home Screen Widgets**
-- **iOS Widgets** - WidgetKit-based home screen widgets
-- **Android Widgets** - Native home screen widgets
-- **Auto-Updates** - Widgets refresh every 30 minutes
-- **Manual Refresh** - Tap to refresh widget content
-- **Seamless Sync** - Widgets update when you fetch new quotes in the app
+## Project layout
 
-### 🚀 **Smart Features**
-- **Categories & Filters** - Filter quotes by tags like Motivation, Success, Wisdom, and more
-- **Local Quote Database** - 2,127+ curated quotes stored locally for instant access
-- **Lightning Fast** - No loading times or network dependencies
-- **Share Functionality** - Share quotes with friends
-- **Copy to Clipboard** - Quick copy for easy sharing
-- **Elegant Animations** - Smooth transitions and loading states
-
----
-
-## 📸 Screenshots
-
-### Main App Experience
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><strong>iOS</strong></td>
-      <td align="center"><strong>Android</strong></td>
-    </tr>
-    <tr>
-      <td><img src="screenshots/homescreen-ios.png" width="250" alt="iOS Home Screen"></td>
-      <td><img src="screenshots/homescreen-android.png" width="250" alt="Android Home Screen"></td>
-    </tr>
-    <tr>
-      <td><em>Beautiful gradient UI with inspiring quotes</em></td>
-      <td><em>Cross-platform consistency</em></td>
-    </tr>
-  </table>
-</div>
-
-### Favorites & Sharing
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><strong>Favorites Management</strong></td>
-      <td align="center"><strong>Adding to Favorites</strong></td>
-    </tr>
-    <tr>
-      <td><img src="screenshots/favourites-screen-ios.png" width="250" alt="iOS Favorites Screen"></td>
-      <td><img src="screenshots/favourite-quote-ios.png" width="250" alt="iOS Add to Favorites"></td>
-    </tr>
-    <tr>
-      <td><img src="screenshots/favourites-screen-android.png" width="250" alt="Android Favorites Screen"></td>
-      <td><img src="screenshots/favourite-quote-android.png" width="250" alt="Android Add to Favorites"></td>
-    </tr>
-    <tr>
-      <td><em>Manage your saved quotes</em></td>
-      <td><em>Heart to save inspirational quotes</em></td>
-    </tr>
-  </table>
-</div>
-
-### Share Functionality
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><strong>iOS Share</strong></td>
-      <td align="center"><strong>Android Share</strong></td>
-    </tr>
-    <tr>
-      <td><img src="screenshots/share-quote-ios.png" width="250" alt="iOS Share Quote"></td>
-      <td><img src="screenshots/share-quote-android.png" width="250" alt="Android Share Quote"></td>
-    </tr>
-    <tr>
-      <td><em>Native iOS sharing experience</em></td>
-      <td><em>Android system share integration</em></td>
-    </tr>
-  </table>
-</div>
-
-### Home Screen Widgets
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><strong>iOS Widget</strong></td>
-      <td align="center"><strong>Android Widget</strong></td>
-    </tr>
-    <tr>
-      <td><img src="screenshots/widget-ios.png" width="300" alt="iOS Home Screen Widget"></td>
-      <td><img src="screenshots/widget-android.png" width="300" alt="Android Home Screen Widget"></td>
-    </tr>
-    <tr>
-      <td><em>WidgetKit integration with auto-updates</em></td>
-      <td><em>Native Android widget with refresh button</em></td>
-    </tr>
-  </table>
-</div>
-
----
-
-## 🛠 Installation
-
-### Prerequisites
-
-- **Node.js** 18+ 
-- **React Native CLI** 
-- **Android Studio** (for Android development)
-- **Xcode** 12+ (for iOS development)
-
-### Quick Start
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/quotify.git
-   cd quotify
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **iOS Setup**
-   ```bash
-   cd ios
-   bundle install
-   bundle exec pod install
-   cd ..
-   ```
-
-4. **Run the app**
-   ```bash
-   # For iOS
-   npm run ios
-   
-   # For Android
-   npm run android
-   ```
-
----
-
-## 🎮 Usage
-
-### Getting Started
-1. **Launch the app** to see your first inspiring quote
-2. **Tap "New Quote"** to instantly get a fresh quote from our local collection
-3. **Tap the heart icon** to save quotes to your favorites
-4. **Use the share button** to spread inspiration with friends
-5. **Access favorites** via the favorites button in the top corner
-
-### Discover Quotes by Category
-1. **Tap the "Filter" button** to open the category selection screen
-2. **Browse popular categories** like Motivation, Success, Wisdom, Inspirational, and more
-3. **Select one or multiple categories** to filter quotes by your interests
-4. **Apply filters** to get quotes that match your current mood or needs
-5. **View category tags** displayed below each quote to see what topics it covers
-6. **Clear filters** anytime to return to seeing all quotes
-
-### Always Available
-- Quotify works completely offline with 2,127+ curated quotes stored locally
-- No internet connection required - perfect for travel or low connectivity areas
-- Instant quote loading with no network delays
-- All features including favorites and category filtering work without any internet connection
-- Smart filtering happens locally for lightning-fast category browsing
-
----
-
-## 📲 Widgets
-
-### Android Widgets
-1. **Long press** on your home screen
-2. **Select "Widgets"** from the menu
-3. **Find and add** the Quotify widget
-4. **Enjoy** automatic quote updates every 30 minutes
-
-### iOS Widgets
-1. **Long press** on your home screen
-2. **Tap the "+" button** in the top corner
-3. **Search for "Quotify"** in the widget gallery
-4. **Choose your size** (Small or Medium) and add to home screen
-
-### Widget Features
-- ✅ Auto-refresh every 30 minutes
-- ✅ Manual refresh by tapping
-- ✅ Seamless app integration
-- ✅ Beautiful gradient design
-- ✅ Works completely offline with local quotes
-
----
-
-## 🏗 Tech Stack
-
-### Core Technologies
-- **React Native** 0.80.0 - Cross-platform mobile framework
-- **TypeScript** - Type-safe JavaScript
-- **React** 19.1.0 - UI library
-
-### Key Libraries
-- **AsyncStorage** - Local data persistence and favorites management
-- **Vector Icons** - Beautiful iconography
-- **Linear Gradient** - Stunning visual effects
-- **Clipboard** - Copy functionality
-- **Push Notifications** - Future notification features
-
-### Data Source
-- **Local Quote Database** - 2,127+ curated quotes stored in JSON format
-- **No External Dependencies** - Completely self-contained for maximum reliability
-
----
-
-## 🔧 Development
-
-### Project Structure
 ```
-quotify/
-├── components/           # React Native components
-│   ├── QuoteGenerator.jsx    # Main quote display
-│   ├── FavoritesScreen.jsx   # Favorites management
-│   ├── QuoteCard.jsx         # Quote display card
-│   └── GradientBackground.jsx # UI background
-├── services/            # Business logic
-│   ├── QuoteService.js      # Local quote management
-│   └── WidgetService.js     # Widget management
-├── quotes.json          # Local database of 2,127+ quotes
-├── android/             # Android-specific code
-│   └── app/src/main/java/com/quotify/
-├── ios/                 # iOS-specific code
-│   └── QuotifyWidget/       # iOS widget extension
-└── __tests__/           # Test files
+app/                  Expo Router routes (tabs, onboarding, quote, author, tag, filter, collections, credits)
+src/components/       Shared UI (quote card, rows, buttons)
+src/services/         QuoteService (SQL), notifications, widget sync, plans for both
+src/store/            MMKV-backed settings and favourites
+src/theme/            Palettes, typography, ThemeProvider
+src/data/             Opens the bundled library database
+modules/              quotify-widget-sync (local Expo module)
+widgets/android/      Android widget Kotlin and resources, injected by plugins/with-android-widget
+targets/widget/       iOS widget (WidgetKit) via @bacons/apple-targets
+plugins/              Config plugins (Android widget, release signing)
+scripts/library/      Pipeline that builds the quote library
+data/library/         library.json (the dataset) and its licence
+store-listing/        Play and App Store text, graphics and the tools that made them
+__tests__/            Jest tests
 ```
 
-### Available Scripts
+`android/` and `ios/` are generated by `expo prebuild` and are not committed.
+
+## Getting started
+
+Requirements: a current Node LTS, Xcode for iOS, Android Studio for Android. The app uses a development build, not Expo Go, because of the widget module.
 
 ```bash
-# Development
-npm start              # Start Metro bundler
-npm run android        # Run on Android
-npm run ios           # Run on iOS
-
-# Quality
-npm run lint          # Run ESLint
-npm test             # Run tests
-
-# Production
-npm run build        # Build for production
+npm install
+npx expo run:android   # or: npx expo run:ios
 ```
 
----
+Run `npx expo prebuild --clean` after changing `app.json`, a config plugin or the widget sources. Then start Metro with `npx expo start --dev-client`.
 
-## 🎨 Customization
+### Checks
 
-### Themes
-The app uses a beautiful gradient theme by default. You can customize colors in:
-- `components/GradientBackground.jsx`
-- Individual component stylesheets
+```bash
+npm run typecheck      # tsc
+npm run lint           # expo lint
+npm test               # Jest, including tests against the real quote database
+npm run library:test   # tests for the library pipeline
+npx expo-doctor
+```
 
-### Quote Database
-The app uses a local JSON database with 2,127+ quotes. To customize:
-- **Add quotes**: Edit `quotes.json` following the existing format
-- **Quote logic**: Modify `services/QuoteService.js`
-- **Widget integration**: Update `services/WidgetService.js`
+## Release builds
 
-### Widget Appearance
-Customize widget design in:
-- **Android**: `android/app/src/main/res/layout/quote_widget.xml`
-- **iOS**: `ios/QuotifyWidget/QuotifyWidget.swift`
+Version and build numbers are in `app.json` (`version`, `ios.buildNumber`, `android.versionCode`). Android release signing is read from `MYAPP_UPLOAD_*` properties in `~/.gradle/gradle.properties` by `plugins/with-release-signing`. No signing material is kept in the repository.
 
----
+```bash
+npx expo prebuild --clean
+cd android && ./gradlew bundleRelease     # app bundle for Google Play
+```
 
-## 📋 Roadmap
+For iOS, open the generated workspace in Xcode, archive, and upload. The Apple team is `3NA8RA9452` and the bundle ID is `com.dhruvchheda.quotify`. The widget needs the App Group `group.com.dhruvchheda.quotify.widgets`.
 
-### Upcoming Features
-- [ ] **Dark Mode** - Toggle between light and dark themes
-- [ ] **Custom Categories** - Filter quotes by category
-- [ ] **Daily Notifications** - Optional daily quote notifications
-- [ ] **Quote History** - View previously shown quotes
-- [ ] **Import/Export Quotes** - Add your own custom quotes to the database
-- [ ] **Social Features** - Share and discover quotes with friends
+Store text, graphics and the submission checklists are in [store-listing](store-listing).
 
-### Widget Enhancements
-- [ ] **Widget Themes** - Multiple widget color schemes
-- [ ] **Widget Sizes** - Additional widget size options
-- [ ] **Interactive Widgets** - Tap actions for different functions
-- [ ] **Multiple Widgets** - Support for multiple widget instances
+## The quote library
 
----
+The library is built from Wikiquote (CC BY-SA 3.0) plus the 2,083 quotes the app first shipped with. The pipeline in `scripts/library/` is:
 
-## 🐛 Troubleshooting
+1. `extract-wikiquote.mjs` reads a Wikiquote XML dump, skipping disputed, misattributed, attributed and unsourced sections and "quotes about" sections.
+2. `wikiquoteParse.mjs` and `quotability.mjs` drop lyrics, verse, dialogue, profanity, non-English text and narration, and score what is left.
+3. `tagging.mjs` assigns up to two topics by keyword.
+4. `build-library.mjs` caps quotes per author and writes `data/library/library.json` (50,000 quotes).
+5. `build-db.mjs` turns that into `assets/quotes.db` (tables `quotes`, `authors`, `tags`, `quote_tags`, and an FTS5 index) and writes `src/data/libraryBuild.json`.
 
-### Common Issues
+```bash
+npm run library:build   # needs the dump and quotes.json; see the script's flags
+npm run library:db
+```
 
-**Widget not appearing**
-- Ensure the app is installed and launched at least once
-- Check device storage space
-- Restart your device if needed
+When the build id in `libraryBuild.json` changes, the app copies the new database over its on-device copy on the next launch.
 
-**Quotes not loading**
-- Force close and restart the app
-- Ensure the app has sufficient storage space
-- Check that quotes.json file is properly included in the app bundle
+Quotes can still be wrong or misattributed. Topics are assigned automatically. Any quote can appear as the quote of the day.
 
-**iOS Widget not updating**
-- Ensure iOS 14+ is installed
-- Check widget settings in iOS Settings > General > Background App Refresh
+## Licences
 
----
+- Code: MIT, see [LICENSE](LICENSE).
+- Quote data (`data/library/library.json`, `assets/quotes.db`): CC BY-SA 3.0 for the Wikiquote text, credited to the author each quote appears under. The 2,083 original quotes have an unverified text licence. See [data/library/LICENSE.md](data/library/LICENSE.md).
+- Fonts: Playfair Display and Inter, SIL Open Font License.
+- Attribution is shown in the app under Settings, Quote sources and licences, and at https://quotify.dhruvchheda.com/credits.
 
-## 📄 License
+## Privacy
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+No account, no analytics, no ads and no crash-reporting SDK. Favourites, collections and settings stay on the device. See https://quotify.dhruvchheda.com/privacy.
 
----
+## Contact
 
-## 💫 Support
-
-Love Quotify? Here's how you can show support:
-
-- ⭐ **Star this repository**
-- 🐛 **Report bugs** via GitHub Issues
-- 💡 **Suggest features** via GitHub Issues
-- 🔄 **Share with friends** and spread the inspiration
-
----
-
-<div align="center">
-
-### Made with ❤️ and React Native
-
-*Bringing daily inspiration to your mobile device*
-
-[⬆ Back to top](#-quotify)
-
-</div>
+me@dhruvchheda.com

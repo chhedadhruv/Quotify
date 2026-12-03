@@ -1,4 +1,4 @@
-# Quotify: Apple App Store content (iOS 1.1.0)
+# Quotify: Apple App Store content (iOS 1.2.0)
 
 Paste-ready text for App Store Connect. Separate from `listing-en-US.md`, which is the Google Play copy.
 Items marked CONFIRM need your decision or a check in App Store Connect before you submit.
@@ -89,10 +89,10 @@ A new Quotify, rebuilt from the ground up.
 ## Screenshots (iPhone)
 
 - Slot: iPhone 6.3". Accepted sizes (from the TrackaExpense App Store Connect error): 1206 x 2622, 2622 x 1206, 1179 x 2556, 2556 x 1179. The Android set (1080 x 1920) is rejected.
-- **Not generated yet.** Apple requires screenshots taken on an iPhone, so the Android captures cannot be used, and the Xcode on this Mac has no Simulator app to tap through the screens with.
-- Shot list, in order, with the caption each gets: 1 Today (A quote for every day), 2 Browse with a search for "kindness" (Search 50,000 quotes), 3 Browse topics (Browse by topic), 4 Today in dark mode (Light and dark), 5 the daily notification (A daily reminder). Optional: Saved with collections, and the widget on the home screen.
-- Capture them on an iPhone 17 simulator or a real iPhone (set the clock to 9:41 and full battery), save them as `ios-1-today.png`, `ios-2-search.png`, `ios-3-browse.png`, `ios-4-dark.png`, `ios-5-notification.png` in one folder, then compose them with `tools/README.md`. That produces 1206 x 2622 images with the same captions and brand background as the Android set.
-- Do not use any screenshot with an Android status bar.
+- **Generated:** `app-store/iphone/iphone-1.jpg` to `iphone-5.jpg` (1206 x 2622, JPEG, no alpha), captured on the iPhone 17 simulator and composed with the same captions and brand background as the Android set.
+- Order and captions: 1 Today (A quote for every day), 2 Browse with a search for "kindness" (Search 50,000 quotes), 3 Browse topics (Browse by topic), 4 Today in dark mode (Light and dark), 5 the daily notification (A daily reminder).
+- They come from a simulator, not a physical iPhone. App Store Connect accepts simulator captures at these sizes. If you would rather use a real device, follow `tools/README.md`.
+- Optional extras not made: Saved with collections, and the widget on the home screen.
 
 ## Product page creative assets
 
@@ -133,7 +133,7 @@ CONFIRM by completing the questionnaire. The quotes are unmoderated third-party 
 
 ## Before you submit (checklist)
 
-1. Build 1.1.0 (build 9) uploaded and processed. Check the widget extension and App Group entitlement are included.
+1. Build 1.2.0 (build number in the yymmddhh format, from `npm run version:bump`) uploaded and processed. Check the widget extension and App Group entitlement are included.
 2. Screenshots uploaded in the 6.3" slot (see above).
 3. App Privacy answers saved and published.
 4. Age rating questionnaire done.

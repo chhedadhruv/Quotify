@@ -1,7 +1,7 @@
 # Quotify: Play Store listing (English, US default)
 
 Positioning: a daily quote habit. A quote of the day, a large searchable library, share cards, a reminder and a widget.
-Limits are Play Console limits. Facts below were checked against the app (v1.1.0) on 2026-11-29.
+Limits are Play Console limits. Facts below were checked against the app (v1.2.0) on 2026-11-29.
 
 ## App name (max 30)
 
@@ -107,7 +107,7 @@ Screenshot order and captions: 1 A quote for every day, 2 Search 50,000 quotes, 
 
 ## Before you submit (checklist)
 
-1. Release build uploaded to the right track, version 1.1.0 (versionCode 9).
+1. Release build uploaded to the right track, version 1.2.0 (versionCode in the yymmddhh format, from `npm run version:bump`).
 2. Graphics uploaded: icon, feature graphic, at least 2 phone screenshots (7 prepared).
 3. Data safety form and content rating saved.
 4. Ads declaration: No ads. Target audience: confirm it is not directed at children under 13.
