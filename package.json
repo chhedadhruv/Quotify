@@ -1,6 +1,6 @@
 {
   "name": "Quotify",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "start": "expo start",
@@ -10,6 +10,12 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "version:bump": "node scripts/bump-version.mjs",
+    "version:test": "node --test scripts/bump-version.test.mjs",
+    "build:android": "eas build --platform android --profile production",
+    "build:ios": "eas build --platform ios --profile production",
+    "release:android": "node scripts/bump-version.mjs && eas build --platform android --profile production",
+    "release:ios": "node scripts/bump-version.mjs && eas build --platform ios --profile production",
     "library:test": "node --test scripts/library/wikiquoteParse.test.mjs scripts/library/quotability.test.mjs",
     "library:build": "node scripts/library/build-library.mjs --quotable quotes.json --out data/library/library.json --max-total 50000 --wikiquote",
     "library:db": "node scripts/library/build-db.mjs --in data/library/library.json --out assets/quotes.db --build-info src/data/libraryBuild.json"
@@ -21,7 +27,6 @@
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "@shopify/flash-list": "~2.3.2",
-    "@types/jest": "30.0.0",
     "eslint-config-expo": "~58.0.4",
     "expo": "~58.1.0",
     "expo-clipboard": "~58.0.4",
@@ -40,7 +45,6 @@
     "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
-    "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
     "lucide-react-native": "^1.83.0",
     "react": "19.3.0",
@@ -53,8 +57,7 @@
     "react-native-screens": "~4.30.1",
     "react-native-svg": "15.16.0",
     "react-native-view-shot": "6.1.1",
-    "react-native-worklets": "0.13.0",
-    "typescript": "~6.0.3"
+    "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -67,6 +70,7 @@
     "eslint": "^8.57.1",
     "jest": "~30.5.2",
     "prettier": "2.8.8",
+    "react-dom": "19.3.0",
     "react-test-renderer": "19.1.0",
     "typescript": "~6.0.3"
   },
