@@ -21,7 +21,12 @@ function RootStack() {
   return (
     <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Stack screenOptions={{headerShown: false, contentStyle: {backgroundColor: colors.background}}}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: {backgroundColor: colors.background},
+        }}>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
